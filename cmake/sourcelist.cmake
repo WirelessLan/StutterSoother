@@ -1,0 +1,10 @@
+set(SOURCES
+	src/PCH.h
+	src/Configs.h
+	src/Configs.cpp
+	src/Hashs.h
+	src/Hashs.cpp
+	src/Hooks.h
+	src/Hooks.cpp
+	src/main.cpp
+)

@@ -1,0 +1,13 @@
+{
+  "name": "testplugin",
+  "version-string": "0.2.0",
+  "license": "MIT",
+  "dependencies": [
+    "boost-stl-interfaces",
+    "fmt",
+    "mmio",
+    "spdlog",
+    "xbyak"
+  ],
+  "builtin-baseline": "dd3097e305afa53f7b4312371f62058d2e665320"
+}
