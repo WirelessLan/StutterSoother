@@ -1,10 +1,10 @@
 set(SOURCES
+	include/Configs.h
+	include/Hashs.h
+	include/Hooks.h
 	src/PCH.h
-	src/Configs.h
 	src/Configs.cpp
-	src/Hashs.h
 	src/Hashs.cpp
-	src/Hooks.h
 	src/Hooks.cpp
 	src/main.cpp
 )

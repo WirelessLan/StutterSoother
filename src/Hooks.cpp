@@ -67,7 +67,8 @@ namespace Hooks
 	public:
 		static void Install()
 		{
-			if (!VerifyHash()) {
+			if (!VerifyHash())
+			{
 				return;
 			}
 
@@ -194,22 +195,27 @@ namespace Hooks
 		static bool VerifyHash()
 		{
 			mmio::mapped_file_source file;
-			if (!file.open(F4SE_DLL_NAME)) {
+			if (!file.open(F4SE_DLL_NAME))
+			{
 				logger::error("F4SE DLL not found");
 				return false;
 			}
 
 			const auto hash = Hashs::SHA512({ file.data(), file.size() });
-			if (!hash) {
+			if (!hash)
+			{
 				logger::error("F4SE DLL hash calculation failed");
 				return false;
 			}
 
 			logger::info("F4SE DLL hash found \"{}\"", *hash);
 
-			 if (*hash == F4SE_DLL_0_6_23_HASH) {
+			if (*hash == F4SE_DLL_0_6_23_HASH)
+			{
 				logger::info("F4SETaskInterface patch: compatible version found (0.6.23)"); 
-			} else {
+			}
+			else
+			{
 				logger::error("F4SETaskInterface patch: no compatible version found");
 				return false;
 			}
@@ -246,11 +252,13 @@ namespace Hooks
 	{
 		Configs::Load();
 
-		if (Configs::PatchQueueReferenceLockScope) {
+		if (Configs::PatchQueueReferenceLockScope)
+		{
 			QueueReferenceLockScopePatch::Install();
 		}
 
-		if (Configs::PatchF4SETaskExecutionBudget) {
+		if (Configs::PatchF4SETaskExecutionBudget)
+		{
 			F4SETaskExecutionBudgetPatch::Install();
 		}
 	}

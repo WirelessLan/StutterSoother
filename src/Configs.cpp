@@ -24,7 +24,8 @@ namespace Configs
 	void Load()
 	{
 		static bool loaded = false;
-		if (loaded) {
+		if (loaded)
+		{
 			return;
 		}
 		loaded = true;
@@ -32,24 +33,31 @@ namespace Configs
 		std::string value;
 
 		value = GetINIOption("Settings", "bPatchQueueReferenceLockScope");
-		if (!value.empty()) {
-			try {
+		if (!value.empty())
+		{
+			try
+			{
 				PatchQueueReferenceLockScope = std::stoul(value) == 1;
-			} catch (...) {}
+			}
+			catch (...) {}
 		}
 		logger::info("bPatchQueueReferenceLockScope: {}", PatchQueueReferenceLockScope);
 
 		value = GetINIOption("Settings", "bPatchF4SETaskExecutionBudget");
-		if (!value.empty()) {
-			try {
+		if (!value.empty())
+		{
+			try
+			{
 				PatchF4SETaskExecutionBudget = std::stoul(value) == 1;
 			} catch (...) {}
 		}
 		logger::info("bPatchF4SETaskExecutionBudget: {}", PatchF4SETaskExecutionBudget);
 
 		value = GetINIOption("Settings", "iF4SETaskExecutionBudget");
-		if (!value.empty()) {
-			try {
+		if (!value.empty())
+		{
+			try
+			{
 				F4SETaskExecutionBudget = std::stoll(value);
 			} catch (...) {}
 		}
