@@ -82,29 +82,17 @@ namespace Hooks
 					{
 						Xbyak::Label hookLabel;
 
-						push(rcx);
-						push(rdx);
-						push(r8);
-						push(r9);
-						push(r10);
-						push(r11);
-						sub(rsp, 0x28);
-
-						call(ptr[rip + hookLabel]);
-
-						add(rsp, 0x28);
-						pop(r11);
-						pop(r10);
-						pop(r9);
-						pop(r8);
-						pop(rdx);
-						pop(rcx);
-
 						push(rdi);
 						sub(rsp, 0x20);
 
 						mov(rax, orgAddr);
 						call(ptr[rax]);
+
+						push(rax);
+						sub(rsp, 0x28);
+						call(ptr[rip + hookLabel]);
+						add(rsp, 0x28);
+						pop(rax);
 
 						jmp(ptr[rip]);
 						dq(retAddr);
