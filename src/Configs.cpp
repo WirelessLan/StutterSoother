@@ -6,16 +6,14 @@ namespace Configs
 {
 	bool PatchQueueReferenceLockScope = true;
 	bool PatchF4SETaskExecutionBudget = true;
-	std::int64_t F4SETaskExecutionBudget = 5000;
+	double F4SETaskExecutionBudgetMs = 2.5;
 
 	namespace
 	{
 		std::string GetINIOption(const char* section, const char* key)
 		{
-			std::string result;
-			char resultBuf[256]{};
-
 			static const std::string& configPath = "Data\\F4SE\\Plugins\\" + std::string(Version::PROJECT) + ".ini";
+			char resultBuf[256]{};
 			GetPrivateProfileStringA(section, key, NULL, resultBuf, sizeof(resultBuf), configPath.c_str());
 			return resultBuf;
 		}
@@ -53,14 +51,14 @@ namespace Configs
 		}
 		logger::info("bPatchF4SETaskExecutionBudget: {}", PatchF4SETaskExecutionBudget);
 
-		value = GetINIOption("Settings", "iF4SETaskExecutionBudget");
+		value = GetINIOption("Settings", "fF4SETaskExecutionBudgetMS");
 		if (!value.empty())
 		{
 			try
 			{
-				F4SETaskExecutionBudget = std::stoll(value);
+				F4SETaskExecutionBudgetMs = std::stod(value);
 			} catch (...) {}
 		}
-		logger::info("iF4SETaskExecutionBudget: {}", F4SETaskExecutionBudget);
+		logger::info("fF4SETaskExecutionBudgetMS: {}", F4SETaskExecutionBudgetMs);
 	}
 }

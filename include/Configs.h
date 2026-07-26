@@ -4,7 +4,7 @@ namespace Configs
 {
 	extern bool PatchQueueReferenceLockScope;
 	extern bool PatchF4SETaskExecutionBudget;
-	extern std::int64_t F4SETaskExecutionBudget;
+	extern double F4SETaskExecutionBudgetMs;
 
 	void Load();
 }

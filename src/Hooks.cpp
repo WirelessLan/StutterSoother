@@ -57,11 +57,6 @@ namespace Hooks
 		}
 	};
 	
-	namespace
-	{
-		thread_local LARGE_INTEGER g_tlsStartTime;
-	}
-
 	class F4SETaskExecutionBudgetPatch
 	{
 	public:
@@ -174,6 +169,8 @@ namespace Hooks
 		static constexpr const char* F4SE_DLL_NAME = "f4se_1_10_163.dll";
 		static constexpr const char* F4SE_DLL_0_6_23_HASH = "2CFEB4C57A832482004541542F60CB5BECB046B18E55521F96458007C5C129F3A63A436E8F7F808393CBCFA8FD2914742045B4C5F86F4302267F2887FEF362B6";
 
+		inline static thread_local LONGLONG taskBudgetDeadline_{};
+
 		static std::uintptr_t GetF4SEBase()
 		{
 			HMODULE h = GetModuleHandleA(F4SE_DLL_NAME);
@@ -225,14 +222,23 @@ namespace Hooks
 
 		static void EnterHook()
 		{
-			QueryPerformanceCounter(&g_tlsStartTime);
+			static const auto qpcFrequency = []() {
+				LARGE_INTEGER frequency{};
+				QueryPerformanceFrequency(&frequency);
+				return static_cast<double>(frequency.QuadPart);
+			}();
+
+			LARGE_INTEGER startTime;
+			QueryPerformanceCounter(&startTime);
+			const auto budgetTicks = static_cast<LONGLONG>(std::ceil(Configs::F4SETaskExecutionBudgetMs * qpcFrequency / 1000.0));
+			taskBudgetDeadline_ = startTime.QuadPart + budgetTicks;
 		}
 
 		static bool ExitHook()
 		{
-			LARGE_INTEGER endTime;
-			QueryPerformanceCounter(&endTime);
-			return (endTime.QuadPart - g_tlsStartTime.QuadPart) >= Configs::F4SETaskExecutionBudget;
+			LARGE_INTEGER currentTime;
+			QueryPerformanceCounter(&currentTime);
+			return currentTime.QuadPart >= taskBudgetDeadline_;
 		}
 	};
 
