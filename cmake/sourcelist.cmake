@@ -1,10 +1,8 @@
 set(SOURCES
 	include/Configs.h
-	include/Hashs.h
 	include/Hooks.h
 	src/PCH.h
 	src/Configs.cpp
-	src/Hashs.cpp
 	src/Hooks.cpp
 	src/main.cpp
 )

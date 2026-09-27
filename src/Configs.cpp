@@ -5,9 +5,6 @@
 namespace Configs
 {
 	bool PatchQueueReferenceLockScope = true;
-	bool PatchF4SETaskQueue = true;
-	std::size_t F4SETaskQueueCapacity = 65536;
-	double F4SETaskQueueExecutionBudgetMs = 0.5;
 
 	namespace
 	{
@@ -41,44 +38,5 @@ namespace Configs
 			catch (...) {}
 		}
 		logger::info("bPatchQueueReferenceLockScope: {}", PatchQueueReferenceLockScope);
-
-		value = GetINIOption("Settings", "bPatchF4SETaskQueue");
-		if (!value.empty())
-		{
-			try
-			{
-				PatchF4SETaskQueue = std::stoul(value) == 1;
-			} catch (...) {}
-		}
-		logger::info("bPatchF4SETaskQueue: {}", PatchF4SETaskQueue);
-
-		value = GetINIOption("Settings", "uF4SETaskQueueCapacity");
-		if (!value.empty())
-		{
-			try
-			{
-				const auto capacity = std::stoull(value);
-				if (capacity == 0)
-				{
-					logger::warn("uF4SETaskQueueCapacity must be greater than zero");
-				}
-				else
-				{
-					F4SETaskQueueCapacity = static_cast<std::size_t>(capacity);
-				}
-			}
-			catch (...) {}
-		}
-		logger::info("uF4SETaskQueueCapacity: {}", F4SETaskQueueCapacity);
-
-		value = GetINIOption("Settings", "fF4SETaskQueueExecutionBudgetMS");
-		if (!value.empty())
-		{
-			try
-			{
-				F4SETaskQueueExecutionBudgetMs = std::stod(value);
-			} catch (...) {}
-		}
-		logger::info("fF4SETaskQueueExecutionBudgetMS: {}", F4SETaskQueueExecutionBudgetMs);
 	}
 }

@@ -128,7 +128,6 @@ target_link_libraries(
 	PRIVATE
 		CommonLibF4::CommonLibF4
 		spdlog::spdlog
-		Bcrypt.lib
 )
 
 target_precompile_headers(
